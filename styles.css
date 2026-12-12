@@ -1,0 +1,960 @@
+/* ==========================================================================
+   XION — Official Brand Palette & Editorial Corporate Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Official XION Brand Colours */
+  --xion-lavender: #A78BFA;    /* Primary brand colour */
+  --electric-violet: #7C5ACB;  /* Accent colour, buttons and highlights */
+  --electric-violet-hover: #6947B8;
+  --midnight-plum: #211B2E;    /* Dark backgrounds and premium identity */
+  --midnight-plum-soft: #2B243B;
+  --soft-lavender: #E9DFFF;    /* Secondary backgrounds and surfaces */
+  --cloud-white: #F7F5FA;      /* Light backgrounds and negative space */
+  --white: #FFFFFF;
+  --graphite: #292631;         /* Body text, typography and contrast */
+  --graphite-muted: #5C566A;
+  --graphite-subtle: #7A7488;
+
+  --border-light: rgba(41, 38, 49, 0.11);
+  --border-dark: rgba(233, 223, 255, 0.14);
+  --error: #C83A54;
+
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --container: 1120px;
+  --header-h: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--graphite);
+  background-color: var(--cloud-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--electric-violet);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   BUTTONS & TYPOGRAPHY
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 0.8rem 1.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  font-size: 0.88rem;
+  padding: 0.56rem 1.15rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--electric-violet);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background-color: var(--electric-violet-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--graphite);
+  border-color: rgba(41, 38, 49, 0.24);
+}
+
+.btn-outline:hover {
+  border-color: var(--electric-violet);
+  color: var(--electric-violet);
+  background-color: rgba(124, 90, 203, 0.05);
+}
+
+.btn-light-outline {
+  background-color: transparent;
+  color: var(--cloud-white);
+  border-color: rgba(233, 223, 255, 0.32);
+}
+
+.btn-light-outline:hover {
+  border-color: var(--xion-lavender);
+  background-color: rgba(167, 139, 250, 0.1);
+}
+
+.kicker {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--electric-violet);
+}
+
+.kicker-light {
+  color: var(--xion-lavender);
+}
+
+.section {
+  padding: 5.5rem 0;
+}
+
+.section-head {
+  max-width: 680px;
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--graphite);
+}
+
+.section-title-light {
+  color: var(--cloud-white);
+}
+
+.section-lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--graphite-muted);
+}
+
+/* ==========================================================================
+   HEADER — MIDNIGHT PLUM
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  background-color: var(--midnight-plum);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand-logo {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.nav-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: rgba(247, 245, 250, 0.8);
+  transition: color 0.18s ease;
+}
+
+.nav-link:hover {
+  color: var(--white);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dark);
+  background: transparent;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.8px;
+  background: var(--cloud-white);
+  transition: transform 0.2s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.mobile-nav {
+  position: absolute;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  background-color: var(--midnight-plum);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 1.4rem 0 1.8rem;
+}
+
+.mobile-nav-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.mobile-link {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: rgba(247, 245, 250, 0.86);
+}
+
+.mobile-link:hover {
+  color: var(--white);
+}
+
+/* ==========================================================================
+   HERO — CLOUD WHITE EDITORIAL
+   ========================================================================== */
+.hero-section {
+  padding: 6rem 0 5.5rem;
+  background-color: var(--cloud-white);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero-copy {
+  max-width: 740px;
+}
+
+.hero-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 4.6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--graphite);
+}
+
+.hero-lead {
+  margin: 0 0 2.1rem;
+  max-width: 620px;
+  font-size: 1.1rem;
+  line-height: 1.72;
+  color: var(--graphite-muted);
+}
+
+.hero-lead strong {
+  color: var(--graphite);
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   ABOUT XION — CLEAN WHITE SECTION
+   ========================================================================== */
+.about-section {
+  background-color: var(--white);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.pillar {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.pillar-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--electric-violet);
+  background-color: var(--soft-lavender);
+  padding: 0.22rem 0.58rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.pillar h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--graphite);
+}
+
+.pillar p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--graphite-muted);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   AURIX FIRST PRODUCT — MIDNIGHT PLUM PREMIUM BAND
+   ========================================================================== */
+.aurix-section {
+  background-color: var(--midnight-plum);
+  color: var(--cloud-white);
+}
+
+.aurix-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.aurix-subtitle {
+  margin: 0;
+  font-size: 1.08rem;
+  color: rgba(247, 245, 250, 0.78);
+  max-width: 600px;
+}
+
+.stage-tag {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--soft-lavender);
+  background-color: var(--midnight-plum-soft);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+.aurix-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.aurix-visual-card {
+  margin: 0;
+  background-color: #191424;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.aurix-product-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.visual-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(247, 245, 250, 0.66);
+  text-align: center;
+}
+
+/* AURIX Details */
+.aurix-intro {
+  margin: 0 0 1.75rem;
+  font-size: 1.03rem;
+  line-height: 1.72;
+  color: rgba(247, 245, 250, 0.86);
+}
+
+.aurix-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem 1.75rem;
+  padding: 1.6rem 0;
+  margin-bottom: 1.75rem;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.aurix-feature h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.aurix-feature p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(247, 245, 250, 0.72);
+}
+
+.aurix-ctas {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+/* How it works Heading + 4-Step Process Rail */
+.steps-heading {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--cloud-white);
+  letter-spacing: -0.015em;
+}
+
+.steps-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.step-item {
+  background-color: var(--midnight-plum-soft);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+}
+
+.step-idx {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--xion-lavender);
+  margin-bottom: 0.5rem;
+}
+
+.step-item h4 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.step-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(247, 245, 250, 0.74);
+}
+
+.aurix-disclaimer {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(247, 245, 250, 0.56);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   WHO WE SERVE — SOFT LAVENDER SECONDARY SURFACE
+   ========================================================================== */
+.customers-section {
+  background-color: var(--soft-lavender);
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.audience-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cloud-white);
+  border: 1px solid rgba(41, 38, 49, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+}
+
+.audience-card-featured {
+  background-color: var(--white);
+  border-color: rgba(124, 90, 203, 0.35);
+  box-shadow: 0 14px 36px -22px rgba(33, 27, 46, 0.2);
+}
+
+.card-tag {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--electric-violet);
+}
+
+.audience-card h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--graphite);
+}
+
+.card-intro {
+  margin: 0 0 1.4rem;
+  font-size: 0.96rem;
+  color: var(--graphite-muted);
+}
+
+.clean-list {
+  list-style: none;
+  margin: 0 0 1.85rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex-grow: 1;
+}
+
+.clean-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.94rem;
+  color: var(--graphite);
+}
+
+.clean-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--electric-violet);
+}
+
+.audience-card .btn {
+  align-self: flex-start;
+}
+
+.vehicles-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  background-color: var(--white);
+  border: 1px solid rgba(41, 38, 49, 0.1);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.5rem;
+}
+
+.vehicles-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--electric-violet);
+}
+
+.vehicles-list {
+  margin: 0;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--graphite);
+}
+
+/* ==========================================================================
+   CONTACT SECTION — CLOUD WHITE
+   ========================================================================== */
+.contact-section {
+  background-color: var(--cloud-white);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact-text {
+  margin: 0 0 2rem;
+  font-size: 1.02rem;
+  color: var(--graphite-muted);
+}
+
+.email-box {
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--electric-violet);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.4rem;
+}
+
+.email-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--graphite-subtle);
+  margin-bottom: 0.3rem;
+}
+
+.email-link {
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 3.2vw, 1.06rem);
+  font-weight: 600;
+  color: var(--graphite);
+  overflow-wrap: anywhere;
+}
+
+.email-link:hover {
+  color: var(--electric-violet);
+}
+
+.form-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: 0 12px 32px -20px rgba(33, 27, 46, 0.14);
+}
+
+.form-title {
+  margin: 0 0 1.35rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--graphite);
+}
+
+.optional-label {
+  font-weight: 400;
+  color: var(--graphite-subtle);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.field label {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--graphite);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.74rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--cloud-white);
+  border: 1px solid rgba(41, 38, 49, 0.18);
+  color: var(--graphite);
+  font-size: 0.95rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--graphite-subtle);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  background-color: var(--white);
+  border-color: var(--electric-violet);
+  box-shadow: 0 0 0 3px rgba(124, 90, 203, 0.14);
+}
+
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: var(--error);
+}
+
+/* Confirmation */
+.form-success {
+  text-align: center;
+  padding: 1.75rem 0.75rem;
+}
+
+.success-mark {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--electric-violet);
+  background-color: var(--soft-lavender);
+}
+
+.form-success h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--graphite);
+}
+
+.form-success p {
+  margin: 0 auto 1.4rem;
+  max-width: 390px;
+  font-size: 0.94rem;
+  color: var(--graphite-muted);
+}
+
+.success-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.reset-btn {
+  border: 0;
+  background: transparent;
+  color: var(--graphite-muted);
+  font-size: 0.86rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reset-btn:hover {
+  color: var(--graphite);
+}
+
+/* ==========================================================================
+   FOOTER — MIDNIGHT PLUM
+   ========================================================================== */
+.site-footer {
+  background-color: var(--midnight-plum);
+  color: rgba(247, 245, 250, 0.78);
+  padding: 3.25rem 0 2.25rem;
+}
+
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.footer-logo {
+  height: 30px;
+  width: auto;
+  margin-bottom: 0.55rem;
+}
+
+.footer-brand p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(247, 245, 250, 0.7);
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.footer-nav a:hover {
+  color: var(--xion-lavender);
+}
+
+.footer-legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1.25rem;
+  font-size: 0.82rem;
+  color: rgba(247, 245, 250, 0.52);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 960px) {
+  .aurix-showcase,
+  .audience-grid,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .steps-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 740px) {
+  .main-nav,
+  .header-actions .btn {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-section {
+    padding: 3.5rem 0 3.25rem;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .aurix-features,
+  .steps-rail,
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .audience-card,
+  .form-card {
+    padding: 1.5rem;
+  }
+
+  .puck-body {
+    width: 196px;
+    height: 196px;
+  }
+}
